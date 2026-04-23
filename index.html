@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Activity Hub</title>
+	<style>
+		:root {
+			--bg: #0f172a;
+			--panel: rgba(15, 23, 42, 0.82);
+			--text: #e5e7eb;
+			--muted: #94a3b8;
+			--accent: #38bdf8;
+			--border: rgba(148, 163, 184, 0.22);
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			min-height: 100vh;
+			font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+			color: var(--text);
+			background:
+				radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 32%),
+				radial-gradient(circle at top right, rgba(249, 115, 22, 0.2), transparent 28%),
+				linear-gradient(135deg, #020617 0%, #0f172a 50%, #111827 100%);
+		}
+
+		.shell {
+			width: min(1100px, calc(100% - 32px));
+			margin: 0 auto;
+			padding: 32px 0 48px;
+		}
+
+		.hero {
+			display: grid;
+			gap: 18px;
+			grid-template-columns: 1.3fr 0.7fr;
+			align-items: end;
+			margin-bottom: 24px;
+		}
+
+		.hero-card,
+		.panel {
+			border: 1px solid var(--border);
+			background: var(--panel);
+			backdrop-filter: blur(14px);
+			box-shadow: 0 20px 60px rgba(2, 6, 23, 0.32);
+		}
+
+		.hero-card {
+			border-radius: 28px;
+			padding: 32px;
+		}
+
+		.eyebrow {
+			text-transform: uppercase;
+			letter-spacing: 0.22em;
+			color: var(--accent);
+			font-size: 0.74rem;
+			margin-bottom: 12px;
+		}
+
+		h1 {
+			margin: 0;
+			font-size: clamp(2.4rem, 5vw, 4.8rem);
+			line-height: 0.95;
+		}
+
+		.hero p {
+			margin: 16px 0 0;
+			max-width: 62ch;
+			color: var(--muted);
+			font-size: 1.02rem;
+		}
+
+		.stats {
+			display: grid;
+			gap: 12px;
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.stat {
+			border-radius: 22px;
+			padding: 18px;
+			border: 1px solid var(--border);
+			background: rgba(15, 23, 42, 0.88);
+		}
+
+		.stat strong {
+			display: block;
+			font-size: 1.6rem;
+			margin-bottom: 4px;
+		}
+
+		.stat span {
+			color: var(--muted);
+			font-size: 0.92rem;
+		}
+
+		.grid {
+			display: grid;
+			grid-template-columns: 380px 1fr;
+			gap: 18px;
+		}
+
+		.panel {
+			border-radius: 26px;
+			padding: 22px;
+		}
+
+		.panel h2 {
+			margin: 0 0 14px;
+			font-size: 1.2rem;
+		}
+
+		.form {
+			display: grid;
+			gap: 14px;
+		}
+
+		label {
+			display: grid;
+			gap: 8px;
+			color: #cbd5e1;
+			font-size: 0.92rem;
+		}
+
+		input,
+		textarea,
+		button,
+		select {
+			font: inherit;
+		}
+
+		input,
+		textarea,
+		select {
+			width: 100%;
+			border-radius: 16px;
+			border: 1px solid var(--border);
+			background: rgba(15, 23, 42, 0.92);
+			color: var(--text);
+			padding: 14px 16px;
+			outline: none;
+		}
+
+		textarea {
+			min-height: 120px;
+			resize: vertical;
+		}
+
+		input:focus,
+		textarea:focus,
+		select:focus {
+			border-color: rgba(56, 189, 248, 0.8);
+			box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+		}
+
+		.actions {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+
+		button {
+			border: 0;
+			border-radius: 16px;
+			padding: 12px 16px;
+			cursor: pointer;
+			transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+		}
+
+		button:hover {
+			transform: translateY(-1px);
+		}
+
+		.primary {
+			background: linear-gradient(135deg, var(--accent), #0ea5e9);
+			color: #00111c;
+			font-weight: 700;
+		}
+
+		.secondary {
+			background: rgba(148, 163, 184, 0.14);
+			color: var(--text);
+			border: 1px solid var(--border);
+		}
+
+		.toolbar {
+			display: flex;
+			gap: 12px;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 16px;
+		}
+
+		.search {
+			min-width: 220px;
+			flex: 1;
+		}
+
+		.list {
+			display: grid;
+			gap: 14px;
+		}
+
+		.task {
+			border: 1px solid var(--border);
+			border-radius: 22px;
+			padding: 18px;
+			background: rgba(15, 23, 42, 0.78);
+			display: grid;
+			gap: 14px;
+			animation: rise 0.35s ease both;
+		}
+
+		.task-head {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			align-items: start;
+		}
+
+		.task h3 {
+			margin: 0;
+			font-size: 1.08rem;
+		}
+
+		.task p {
+			margin: 0;
+			color: var(--muted);
+			line-height: 1.55;
+		}
+
+		.meta {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+			align-items: center;
+			color: var(--muted);
+			font-size: 0.88rem;
+		}
+
+		.pill {
+			border-radius: 999px;
+			padding: 6px 10px;
+			background: rgba(148, 163, 184, 0.14);
+			border: 1px solid var(--border);
+		}
+
+		.done h3,
+		.done p {
+			text-decoration: line-through;
+			opacity: 0.7;
+		}
+
+		.task-actions {
+			display: flex;
+			gap: 10px;
+			flex-wrap: wrap;
+		}
+
+		.success {
+			background: rgba(34, 197, 94, 0.16);
+			color: #86efac;
+			border: 1px solid rgba(34, 197, 94, 0.24);
+		}
+
+		.danger {
+			background: rgba(239, 68, 68, 0.14);
+			color: #fca5a5;
+			border: 1px solid rgba(239, 68, 68, 0.24);
+		}
+
+		.empty {
+			border: 1px dashed rgba(148, 163, 184, 0.28);
+			border-radius: 22px;
+			padding: 36px;
+			text-align: center;
+			color: var(--muted);
+		}
+
+		.notice {
+			margin-top: 12px;
+			color: #fca5a5;
+			min-height: 1.2em;
+		}
+
+		@keyframes rise {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@media (max-width: 920px) {
+			.hero,
+			.grid {
+				grid-template-columns: 1fr;
+			}
+
+			.stats {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="shell">
+		<section class="hero">
+			<div class="hero-card">
+				<div class="eyebrow">MongoDB Connected Workspace</div>
+				<h1>Activity Hub</h1>
+				<p>Plan a task, save it to MongoDB, mark it complete, or delete it when you are done. The page updates instantly without reloading.</p>
+			</div>
+			<div class="stats" aria-label="task statistics">
+				<div class="stat">
+					<strong id="totalCount">0</strong>
+					<span>Total items</span>
+				</div>
+				<div class="stat">
+					<strong id="activeCount">0</strong>
+					<span>Open items</span>
+				</div>
+				<div class="stat">
+					<strong id="doneCount">0</strong>
+					<span>Completed items</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="grid">
+			<aside class="panel">
+				<h2>Create Task</h2>
+				<form class="form" id="taskForm">
+					<label>
+						Title
+						<input id="title" name="title" placeholder="Design the landing page" maxlength="120" required />
+					</label>
+					<label>
+						Details
+						<textarea id="details" name="details" placeholder="Add notes, links, or a short checklist"></textarea>
+					</label>
+					<div class="actions">
+						<button class="primary" type="submit">Save to MongoDB</button>
+						<button class="secondary" type="button" id="clearForm">Clear</button>
+					</div>
+				</form>
+				<div class="notice" id="notice"></div>
+			</aside>
+
+			<section class="panel">
+				<div class="toolbar">
+					<h2 style="margin: 0;">Your Tasks</h2>
+					<input class="search" id="search" type="search" placeholder="Search saved tasks" />
+					<select id="filter">
+						<option value="all">All</option>
+						<option value="open">Open</option>
+						<option value="done">Completed</option>
+					</select>
+				</div>
+				<div class="list" id="taskList"></div>
+			</section>
+		</section>
+	</main>
+
+	<script>
+		const taskForm = document.getElementById('taskForm');
+		const titleInput = document.getElementById('title');
+		const detailsInput = document.getElementById('details');
+		const clearFormButton = document.getElementById('clearForm');
+		const taskList = document.getElementById('taskList');
+		const notice = document.getElementById('notice');
+		const searchInput = document.getElementById('search');
+		const filterSelect = document.getElementById('filter');
+		const totalCount = document.getElementById('totalCount');
+		const activeCount = document.getElementById('activeCount');
+		const doneCount = document.getElementById('doneCount');
+
+		let tasks = [];
+
+		function setNotice(message, isError = false) {
+			notice.textContent = message;
+			notice.style.color = isError ? '#fca5a5' : '#86efac';
+		}
+
+		function formatDate(value) {
+			return new Intl.DateTimeFormat('en', {
+				dateStyle: 'medium',
+				timeStyle: 'short'
+			}).format(new Date(value));
+		}
+
+		function updateStats() {
+			const doneTasks = tasks.filter((task) => task.done).length;
+			totalCount.textContent = tasks.length;
+			doneCount.textContent = doneTasks;
+			activeCount.textContent = tasks.length - doneTasks;
+		}
+
+		function renderTasks() {
+			const query = searchInput.value.trim().toLowerCase();
+			const filter = filterSelect.value;
+
+			const filteredTasks = tasks.filter((task) => {
+				const matchesSearch = !query || task.title.toLowerCase().includes(query) || (task.details || '').toLowerCase().includes(query);
+				const matchesFilter = filter === 'all' || (filter === 'done' && task.done) || (filter === 'open' && !task.done);
+				return matchesSearch && matchesFilter;
+			});
+
+			taskList.innerHTML = '';
+
+			if (!filteredTasks.length) {
+				taskList.innerHTML = '<div class="empty">No tasks match your search. Add a new one or change the filter.</div>';
+				return;
+			}
+
+			for (const task of filteredTasks) {
+				const card = document.createElement('article');
+				card.className = `task ${task.done ? 'done' : ''}`;
+
+				card.innerHTML = `
+					<div class="task-head">
+						<div>
+							<h3>${escapeHtml(task.title)}</h3>
+							<div class="meta">
+								<span class="pill">${task.done ? 'Completed' : 'Open'}</span>
+								<span>${formatDate(task.createdAt)}</span>
+							</div>
+						</div>
+					</div>
+					${task.details ? `<p>${escapeHtml(task.details)}</p>` : '<p>No additional details added.</p>'}
+					<div class="task-actions">
+						<button class="success" data-action="toggle" data-id="${task._id}">${task.done ? 'Mark Open' : 'Mark Done'}</button>
+						<button class="danger" data-action="delete" data-id="${task._id}">Delete</button>
+					</div>
+				`;
+
+				taskList.appendChild(card);
+			}
+		}
+
+		function escapeHtml(value) {
+			return String(value)
+				.replaceAll('&', '&amp;')
+				.replaceAll('<', '&lt;')
+				.replaceAll('>', '&gt;')
+				.replaceAll('"', '&quot;')
+				.replaceAll("'", '&#39;');
+		}
+
+		async function loadTasks() {
+			const response = await fetch('/api/tasks');
+
+			if (!response.ok) {
+				throw new Error('Failed to load tasks');
+			}
+
+			tasks = await response.json();
+			updateStats();
+			renderTasks();
+		}
+
+		async function createTask(payload) {
+			const response = await fetch('/api/tasks', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(payload)
+			});
+
+			if (!response.ok) {
+				const error = await response.json().catch(() => ({}));
+				throw new Error(error.message || 'Failed to create task');
+			}
+		}
+
+		async function toggleTask(id) {
+			const response = await fetch(`/api/tasks/${id}/toggle`, { method: 'PATCH' });
+
+			if (!response.ok) {
+				throw new Error('Failed to update task');
+			}
+		}
+
+		async function deleteTask(id) {
+			const response = await fetch(`/api/tasks/${id}`, { method: 'DELETE' });
+
+			if (!response.ok) {
+				throw new Error('Failed to delete task');
+			}
+		}
+
+		taskForm.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			const title = titleInput.value.trim();
+			const details = detailsInput.value.trim();
+
+			try {
+				await createTask({ title, details });
+				taskForm.reset();
+				titleInput.focus();
+				setNotice('Task saved to MongoDB.');
+				await loadTasks();
+			} catch (error) {
+				setNotice(error.message, true);
+			}
+		});
+
+		clearFormButton.addEventListener('click', () => {
+			taskForm.reset();
+			titleInput.focus();
+			setNotice('Form cleared.');
+		});
+
+		searchInput.addEventListener('input', renderTasks);
+		filterSelect.addEventListener('change', renderTasks);
+
+		taskList.addEventListener('click', async (event) => {
+			const button = event.target.closest('button[data-action]');
+			if (!button) {
+				return;
+			}
+
+			const { action, id } = button.dataset;
+
+			try {
+				if (action === 'toggle') {
+					await toggleTask(id);
+					setNotice('Task status updated.');
+				}
+
+				if (action === 'delete') {
+					await deleteTask(id);
+					setNotice('Task removed.');
+				}
+
+				await loadTasks();
+			} catch (error) {
+				setNotice(error.message, true);
+			}
+		});
+
+		loadTasks().catch((error) => {
+			taskList.innerHTML = '<div class="empty">MongoDB is not reachable yet. Start MongoDB and restart the server.</div>';
+			setNotice(error.message, true);
+		});
+	</script>
+</body>
+</html>

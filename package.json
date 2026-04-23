@@ -1,0 +1,15 @@
+{
+  "name": "activity-mongodb-app",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive task app with Express and MongoDB",
+  "main": "backend.js",
+  "scripts": {
+    "start": "node backend.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1",
+    "mongodb": "^7.2.0"
+  }
+}
